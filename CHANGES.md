@@ -6,6 +6,7 @@ Revision history for `Afterimage`, a Commodore 64 graphics library with a built-
 1.0.2-SNAPSHOT (2026-12-26)
 ---------------------------
 
+* Bug fixed: importing `HiResBitmap` from PNG/JPG format didn't work correctly, because for each 8x8 pixel region the most frequent colour was selected as a background completely independently from the rest of the picture (now it is first determined globally and correctly applied to every 8x8 pixel region)
 * `Scala` version upgraded to 3.10.1
 * `ScalaTest` version upgraded to 3.2.20
 * `sbt` version upgraded to 2.1.4

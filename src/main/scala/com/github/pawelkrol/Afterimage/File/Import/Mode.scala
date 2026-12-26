@@ -4,9 +4,17 @@ package File.Import
 import ij.ImagePlus
 
 import Colour.{Colour, Palette}
+import Util.Histogram
 
 /** PC image to CBM mode file converter. */
 trait Mode {
+
+  /** Builds histogram from image pieces.
+   *
+    * @param from a two-dimensional array of 8x8 pixels large pieces of image data
+    * @return a new instance of [[com.github.pawelkrol.Afterimage.Util.Histogram]] class
+    */
+  def buildHistogram(from: Seq[Seq[Piece]], palette: Palette): Histogram = Histogram(from, palette)
 
   /** Converts image pieces into concrete Afterimage's `Mode`.
     *

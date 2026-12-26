@@ -4,6 +4,7 @@ package File.Import
 import ij.ImagePlus
 
 import Colour.Palette
+import Util.Histogram
 
 /** HiRes mode file converter.
   *
@@ -23,10 +24,26 @@ case class HiRes(
     */
   def createImage(from: Seq[Seq[Piece]]): Mode.CBM = {
 
+    // If no explicit "backgroundColour" has been provided, we select the most frequent image colour as the best one:
+    val histogram: Histogram = buildHistogram(from, palette)
+    val bestBackgroundColour: Byte = backgroundColour match {
+      case Some(colour) => colour
+      case None => histogram.mostFrequentColour
+    }
+
     // Convert each piece into a 8x8 char data separately:
     val chars = from.map(pieces => {
       pieces.map(piece => {
-        piece.toHiRes(palette, backgroundColour)
+        // If bestBackgroundColour is not among two most frequent colours in the piece, we have to ignore it:
+        val pieceHistogram: Histogram = buildHistogram(Seq(Seq(piece)), palette)
+        val mostFrequentColours: Seq[Byte] = pieceHistogram.sortedByFrequency.take(2)
+        val appliedBackgroundColour: Option[Byte] =
+          if (mostFrequentColours.size == 1 || mostFrequentColours.contains(bestBackgroundColour))
+            Some(bestBackgroundColour)
+          else
+            backgroundColour
+
+        piece.toHiRes(palette, appliedBackgroundColour)
       })
     })
 
