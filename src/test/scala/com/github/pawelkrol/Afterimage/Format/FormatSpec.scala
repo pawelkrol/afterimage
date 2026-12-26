@@ -3,23 +3,23 @@ package Format
 
 import org.scalatest.freespec.AnyFreeSpec
 
+import java.nio.file.Files.{createTempFile, deleteIfExists}
+import java.nio.file.Paths.get
+
 import File.File
 import Mode.{HiRes,MultiColour}
 
 class FormatSpec extends AnyFreeSpec {
 
-  def setupTempFile() = {
+  def setupTempFile(): String = {
 
-    val name = getClass.getResource("/").toString.replace("file:", "")
-    val directory = new java.io.File(name)
-
-    val tmpFile = java.io.File.createTempFile("afterimage-", ".prg", directory)
-    tmpFile.getAbsolutePath()
+    val tmpFile = createTempFile("afterimage-", ".prg")
+    tmpFile.toFile.deleteOnExit
+    tmpFile.toAbsolutePath.toString
   }
 
   def cleanupTempFile(fileName: String): Unit = {
-    val file = new java.io.File(fileName)
-    file.delete()
+    deleteIfExists(get(fileName))
   }
 
   "koala painter to face painter" in {

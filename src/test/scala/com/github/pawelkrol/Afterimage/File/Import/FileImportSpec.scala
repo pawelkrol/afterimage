@@ -8,6 +8,7 @@ import org.scalatest.freespec.AnyFreeSpec
 import org.scalatest.matchers.must.Matchers
 
 import Colour.Palette
+import File.File.loadImagePlus
 import View.Image
 
 class FileImportSpec extends AnyFreeSpec with Matchers {
@@ -29,7 +30,9 @@ class FileImportSpec extends AnyFreeSpec with Matchers {
 
   "create CBM image from pieces" in {
 
-    val img = new ImagePlus(name)
+    val bufferedImage = loadImagePlus(name)
+
+    val img = new ImagePlus(name, bufferedImage)
     val mode = HiRes()
 
     val imageConverter = new ImageConverter(img)

@@ -4,9 +4,18 @@ package File
 import ij.ImagePlus
 import ij.process.ImageConverter
 
+import java.awt.image.BufferedImage
+import java.io.File
+import java.net.URI.create
+
+import javax.imageio.ImageIO.read
+
+import scala.util.control.NonFatal
+
 import Format.{AdvancedArtStudio,AmicaPaint,ArtStudio,Config,FacePainter,HiResBitmap,KoalaPainter}
 import Memory.Address
 import Mode.CBM
+import Util.Util.{loadBytes, normalisedName}
 
 /** Factory for instances derived from [[com.github.pawelkrol.Afterimage.Mode.CBM]]. */
 object File {
@@ -18,8 +27,7 @@ object File {
     */
   def load(name: String): CBM = {
 
-    val file = new java.io.File(name)
-    val source = scala.io.Source.fromFile(file)(using scala.io.Codec.ISO8859).toArray
+    val source: Array[Byte] = loadBytes(name)
 
     val load = source.take(2).map(_.toByte)
     val addr = Address(load.head, load.last);
@@ -30,42 +38,42 @@ object File {
       return FacePainter(addr, data).extractData()
     }
     catch {
-      case _: Throwable =>
+      case NonFatal(_) =>
     }
 
     try {
       return KoalaPainter(addr, data).extractData()
     }
     catch {
-      case _: Throwable =>
+      case NonFatal(_) =>
     }
 
     try {
       return AdvancedArtStudio(addr, data).extractData()
     }
     catch {
-      case _: Throwable =>
+      case NonFatal(_) =>
     }
 
     try {
       return AmicaPaint.unpack(addr, data).extractData()
     }
     catch {
-      case _: Throwable =>
+      case NonFatal(_) =>
     }
 
     try {
       return ArtStudio(addr, data).extractData()
     }
     catch {
-      case _: Throwable =>
+      case NonFatal(_) =>
     }
 
     try {
       return HiResBitmap(addr, data).extractData()
     }
     catch {
-      case _: Throwable =>
+      case NonFatal(_) =>
     }
 
     throw new IllegalArgumentException("Invalid image data: unrecognised graphics format")
@@ -79,8 +87,11 @@ object File {
     */
   def convert(name: String, mode: Import.Mode): CBM = {
 
+    // Load the buffered image directly via "ImageIO.read":
+    val bufferedImage: BufferedImage = loadImagePlus(name)
+
     // Construct an ImagePlus object from a file specified by a path:
-    val imagePlus = new ImagePlus(name)
+    val imagePlus: ImagePlus = new ImagePlus(name, bufferedImage)
 
     // Convert an ImagePlus object to RGB:
     val imageConverter = new ImageConverter(imagePlus)
@@ -88,5 +99,17 @@ object File {
 
     // Convert an ImagePlus object to one of Afterimage's CBM modes:
     mode.convert(imagePlus)
+  }
+
+  def loadImagePlus(name: String): BufferedImage = {
+    val bufferedImage: BufferedImage =
+      if (name.startsWith("jar:") || name.startsWith("file:"))
+        read(create(normalisedName(name)).toURL)
+      else
+        read(new File(name))
+
+    require(bufferedImage != null, s"Could not decode image: '${name}'")
+
+    bufferedImage
   }
 }

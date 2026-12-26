@@ -2,7 +2,11 @@ package com.github.pawelkrol.Afterimage
 package File.Type
 
 import ij.ImagePlus
+
 import java.nio.file.FileAlreadyExistsException
+import java.nio.file.Files.{createTempFile, deleteIfExists}
+import java.nio.file.Paths.get
+
 import org.scalatest.freespec.AnyFreeSpec
 
 import Colour.Palette
@@ -12,18 +16,15 @@ import View.Image
 
 class PNGSpec extends AnyFreeSpec {
 
-  def setupTempFile() = {
+  def setupTempFile(): String = {
 
-    val name = getClass.getResource("/").toString.replace("file:", "")
-    val directory = new java.io.File(name)
-
-    val tmpFile = java.io.File.createTempFile("afterimage-", ".prg", directory)
-    tmpFile.getAbsolutePath()
+    val tmpFile = createTempFile("afterimage-", ".prg")
+    tmpFile.toFile.deleteOnExit
+    tmpFile.toAbsolutePath.toString
   }
 
   def cleanupTempFile(fileName: String): Unit = {
-    val file = new java.io.File(fileName)
-    file.delete()
+    deleteIfExists(get(fileName))
   }
 
   def setupTestData() = {

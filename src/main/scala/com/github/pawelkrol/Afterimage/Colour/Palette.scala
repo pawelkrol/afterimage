@@ -8,6 +8,7 @@ import org.json4s.native.JsonMethods.parse
 
 import scala.io.{BufferedSource, Source}
 import scala.math.Ordering.Double.TotalOrdering
+import scala.util.control.NonFatal
 
 import Util.Util.listResources
 
@@ -127,15 +128,15 @@ object Palette {
       fromFile(name)
     }
     catch {
-      case _: Throwable =>
+      case NonFatal(_) =>
         try {
           fromTemplate(name)
         }
         catch {
           case e: IllegalArgumentException =>
-            throw new IllegalArgumentException("Invalid colour palette: '%s' (no such file or template found, expected one of: %s)".format(name, availableColourPalettes))
-          case e: Throwable =>
-            throw new RuntimeException("Something went wrong: %s".format(e.getMessage()))
+            throw new IllegalArgumentException(s"Invalid colour palette: '${name}' (no such file or template found, expected one of: ${availableColourPalettes})")
+          case NonFatal(e) =>
+            throw new RuntimeException(s"Something went wrong: ${e.getMessage}")
         }
     }
   }
@@ -150,9 +151,9 @@ object Palette {
     }
     catch {
       case e: NoClassDefFoundError =>
-        throw new RuntimeException("Library missing from CLASSPATH: %s".format(e.getMessage()))
-      case e: Throwable =>
-        throw new IllegalArgumentException("Invalid colour palette template: check '%s' configuration".format(name))
+        throw new RuntimeException(s"Library missing from CLASSPATH: ${e.getMessage}")
+      case NonFatal(e) =>
+        throw new IllegalArgumentException(s"Invalid colour palette template: check '${name}' configuration")
     }
   }
 
@@ -165,8 +166,8 @@ object Palette {
       load(name)
     }
     catch {
-      case _: Throwable =>
-        throw new IllegalArgumentException("Invalid colour palette setup: malformed JSON data in '%s' file".format(name))
+      case NonFatal(_) =>
+        throw new IllegalArgumentException(s"Invalid colour palette setup: malformed JSON data in '${name}' file")
     }
   }
 

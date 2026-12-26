@@ -1,10 +1,14 @@
 package com.github.pawelkrol.Afterimage
 package Util
 
+import java.io.{FileInputStream, InputStream}
+import java.net.URI.create
 import java.net.{URI, URL}
 import java.nio.file.{FileSystemAlreadyExistsException, FileSystems, Files, Path, Paths}
 import java.util.stream.Collectors
+
 import scala.jdk.CollectionConverters.{ListHasAsScala, MapHasAsJava}
+import scala.util.Using.resource
 
 import Mode.{HiRes, MultiColour}
 import Mode.Data.{Bitmap, Screen}
@@ -162,7 +166,7 @@ object Util {
       Paths.get(url.toURI)
     else {
       val strings = url.toString.split("!")
-      val uri: URI = URI.create(strings(0))
+      val uri: URI = create(strings(0))
       val env: Map[String, String] = Map[String, String]()
       try {
         FileSystems.newFileSystem(uri, env.asJava).getPath(strings(1))
@@ -174,5 +178,23 @@ object Util {
     }
 
   def listResources(path: String) =
-    Files.list(getPath(getClass().getResource("/palettes"))).collect(Collectors.toList()).asScala.toSeq.map(_.getFileName().toString())
+    Files.list(getPath(getClass.getResource("/palettes"))).collect(Collectors.toList).asScala.toSeq.map(_.getFileName.toString)
+
+  def normalisedName(name: String): String =
+    if (name.startsWith("jar:") && !name.startsWith("jar:file:"))
+      "jar:file:" + name.stripPrefix("jar:")
+    else
+      name
+
+  def loadBytes(name: String): Array[Byte] = {
+    val normalised_name: String = normalisedName(name)
+
+    val stream: InputStream =
+      if (normalised_name.startsWith("jar:") || normalised_name.startsWith("file:"))
+        create(normalised_name).toURL.openStream
+      else
+        new FileInputStream(normalised_name)
+
+    resource(stream)(_.readAllBytes)
+  }
 }

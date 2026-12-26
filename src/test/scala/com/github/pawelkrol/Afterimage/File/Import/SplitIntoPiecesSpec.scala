@@ -8,6 +8,7 @@ import org.scalatest.freespec.AnyFreeSpec
 import org.scalatest.matchers.must.Matchers
 
 import Colour.Colour
+import File.File.loadImagePlus
 
 class SplitIntoPiecesSpec extends AnyFreeSpec with Matchers {
 
@@ -15,7 +16,9 @@ class SplitIntoPiecesSpec extends AnyFreeSpec with Matchers {
 
   "split image plus into pieces" in {
 
-    val img = new ImagePlus(name)
+    val bufferedImage = loadImagePlus(name)
+
+    val img = new ImagePlus(name, bufferedImage)
     val mode = HiRes()
 
     val imageConverter = new ImageConverter(img)

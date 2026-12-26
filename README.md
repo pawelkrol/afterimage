@@ -6,7 +6,7 @@ Afterimage
 VERSION
 -------
 
-Version 1.0.2-SNAPSHOT (2025-12-14)
+Version 1.0.2-SNAPSHOT (2026-12-26)
 
 PREREQUISITES
 -------------
@@ -283,9 +283,9 @@ The list of currently writable PC file format specifications includes:
 COPYRIGHT AND LICENCE
 ---------------------
 
-Copyright (C) 2013-2025 by Pawel Krol.
+Copyright (C) 2013-2026 by Pawel Krol.
 
-This library is free open source software; you can redistribute it and/or modify it under [the same terms] as Scala itself, either Scala version 3.7.4 or, at your option, any later version of Scala you may have available.
+This library is free open source software; you can redistribute it and/or modify it under [the same terms] as Scala itself, either Scala version 3.10.1 or, at your option, any later version of Scala you may have available.
 
 PLEASE NOTE THAT IT COMES WITHOUT A WARRANTY OF ANY KIND!
 

@@ -1,7 +1,7 @@
 TODO
 ====
 
-* Update scripting docs for Scala 3
+* Upgrade libraries
 
 * Update imagej library
 
@@ -12,6 +12,8 @@ TODO
   colour is selected as a background completely independently from the rest of the picture. Instead
   it should have been first determined globally and applied with the same colour scheme to every 8x8
   char.
+
+* Update scripting docs for Scala 3
 
 * Build stand-alone JAR:
   - include dependencies to:

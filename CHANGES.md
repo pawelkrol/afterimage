@@ -3,10 +3,14 @@ CHANGES
 
 Revision history for `Afterimage`, a Commodore 64 graphics library with a built-in support for the most common CBM file format specifications, entirely written in [Scala](http://www.scala-lang.org/).
 
-1.0.2-SNAPSHOT (2025-12-14)
+1.0.2-SNAPSHOT (2026-12-26)
 ---------------------------
 
-* TODO
+* `Scala` version upgraded to 3.10.1
+* `ScalaTest` version upgraded to 3.2.20
+* `sbt` version upgraded to 2.1.4
+* `sbt-pgp` version upgraded to 2.4.0
+* `commons-lang3` version upgraded to 3.22.0
 
 1.0.1 (2025-12-14)
 ------------------
