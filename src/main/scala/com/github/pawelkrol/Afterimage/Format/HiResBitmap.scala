@@ -3,6 +3,7 @@ package Format
 
 import Memory.Address
 import Mode.HiRes
+import Util.Histogram
 
 /** HiRes Bitmap file format.
   *
@@ -56,7 +57,39 @@ object HiResBitmap {
     * @return a new `HiResBitmap` instance with the file data determined by the image data
     */
   def apply(image: HiRes): HiResBitmap = {
-    val data = image.bitmap.get()
-    this(load, data)
+    val data: Array[Byte] = image.bitmap.get()
+
+    val fixedData: Array[Byte] = image.screen match {
+      case Some(scr) => {
+        // Re-map data, so that most frequent colour becomes preferred background colour:
+        val histogram: Histogram = Histogram(image)
+        val mostFrequentColour: Byte = histogram.mostFrequentColour
+
+        data.grouped(8).toSeq.zip(scr.get()).map(charData => {
+          val (bitmapBytes: Array[Byte], screenByte: Byte) = charData
+
+          // If most frequent colour appears to be foreground colour and is not at the
+          // same time also background colour, flip background and foreground pixels:
+          val backgroundColour: Byte = (screenByte & 0x0f).toByte
+          val foregroundColour: Byte = ((screenByte & 0xf0) >> 4).toByte
+          if (foregroundColour == backgroundColour) {
+            if (foregroundColour == mostFrequentColour)
+              Array.fill(8){0x00.toByte}
+            else
+              Array.fill(8){0xff.toByte}
+          }
+          else {
+            if (foregroundColour == mostFrequentColour)
+              bitmapBytes.map(byte => (byte ^ 0xff).toByte)
+            else
+              bitmapBytes
+          }
+        }).flatten.toArray
+      }
+      case None =>
+        data
+    }
+
+    HiResBitmap(load, fixedData)
   }
 }

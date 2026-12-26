@@ -1,10 +1,6 @@
 TODO
 ====
 
-* Conversion from ArtStudio to HiResBitmap doesn't work, because selected pixel/background colours
-  may flip between chars. In order to fix it, importing HiResBitmap data should take it into account
-  and fix set/clear pixels accordingly.
-
 * Update scripting docs for Scala 3
 
 * Build stand-alone JAR:

@@ -12,6 +12,7 @@ trait Mode {
   /** Builds histogram from image pieces.
    *
     * @param from a two-dimensional array of 8x8 pixels large pieces of image data
+    * @param palette colour palette to be used during pixel colour conversion
     * @return a new instance of [[com.github.pawelkrol.Afterimage.Util.Histogram]] class
     */
   def buildHistogram(from: Seq[Seq[Piece]], palette: Palette): Histogram = Histogram(from, palette)

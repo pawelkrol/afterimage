@@ -64,7 +64,7 @@ case class HiRes(
     * @param x X coordinate of a requested pixel
     * @param y Y coordinate of a requested pixel
     */
-  def pixel(x: Int, y: Int) = {
+  def pixel(x: Int, y: Int): Byte = {
     validatePixelCoordinates(x, y)
 
     val isPixelSet: Boolean = bitmap.isPixelSet(x, y)
