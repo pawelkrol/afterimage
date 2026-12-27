@@ -15,7 +15,7 @@ maxErrors := 1
 ThisBuild / organization := "com.github.pawelkrol"
 ThisBuild / organizationName := "Pawel Krol"
 ThisBuild / organizationHomepage := Some(uri("https://github.com/pawelkrol"))
-ThisBuild / version := "1.0.2"
+ThisBuild / version := "1.0.3-SNAPSHOT"
 
 ThisBuild / scalacOptions ++= Seq(
     "-deprecation",
