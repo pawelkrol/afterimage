@@ -6,7 +6,7 @@ Afterimage
 VERSION
 -------
 
-Version 1.0.2-SNAPSHOT (2026-12-26)
+Version 1.0.2 (2026-12-27)
 
 PREREQUISITES
 -------------
@@ -27,9 +27,7 @@ INSTALLATION
 You can automatically download and install this library by adding the following dependency information to your `build.sbt` configuration file:
 
 ```
-resolvers += "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots/"
-
-libraryDependencies += "com.github.pawelkrol" % "afterimage" % "1.0.2-SNAPSHOT"
+libraryDependencies += "com.github.pawelkrol" % "afterimage" % "1.0.2"
 ```
 
 In order to compile and build this library directly from the source code type the following:
@@ -206,7 +204,7 @@ List("0", "1", "2").foreach { idx => {
 Assuming an above script has been saved into a `convert.scala` file, it can be executed using the following `scala-cli` command:
 
 ```
-$ export AFTERIMAGE=${HOME}/.ivy2/local/com.github.pawelkrol/afterimage/1.0.2-SNAPSHOT/jars/afterimage.jar
+$ export AFTERIMAGE=${HOME}/.ivy2/local/com.github.pawelkrol/afterimage/1.0.2/jars/afterimage.jar
 $ export APACHE_COMMONS=${HOME}/.cache/coursier/v1/https/repo1.maven.org/maven2/org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0.jar
 $ export IMAGEJ=${HOME}/.cache/coursier/v1/https/repo1.maven.org/maven2/net/imagej/ij/1.54p/ij-1.54p.jar
 $ export JSON_4S=${HOME}/.cache/coursier/v1/https/repo1.maven.org/maven2/org/json4s/json4s-ast_3/4.0.7/json4s-ast_3-4.0.7.jar:${HOME}/.cache/coursier/v1/https/repo1.maven.org/maven2/org/json4s/json4s-core_3/4.0.7/json4s-core_3-4.0.7.jar:${HOME}/.cache/coursier/v1/https/repo1.maven.org/maven2/org/json4s/json4s-native_3/4.0.7/json4s-native_3-4.0.7.jar:${HOME}/.cache/coursier/v1/https/repo1.maven.org/maven2/org/json4s/json4s-native-core_3/4.0.7/json4s-native-core_3-4.0.7.jar

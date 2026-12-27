@@ -3,8 +3,8 @@ CHANGES
 
 Revision history for `Afterimage`, a Commodore 64 graphics library with a built-in support for the most common CBM file format specifications, entirely written in [Scala](http://www.scala-lang.org/).
 
-1.0.2-SNAPSHOT (2026-12-26)
----------------------------
+1.0.2 (2026-12-27)
+------------------
 
 * Bug fixed: conversion from `ArtStudio` to `HiResBitmap` format didn't work correctly, because bitmap data has been blindly copied over while individual foreground/background colour combinations may differ across 8x8 pixel regions (creating `HiResBitmap` object from `HiRes` image data now takes it into account and determines background/foreground pixel colours accordingly)
 * Bug fixed: importing `HiResBitmap` from PNG/JPG format didn't work correctly, because for each 8x8 pixel region the most frequent colour was selected as a background completely independently from the rest of the picture (now it is first determined globally and correctly applied to every 8x8 pixel region)
