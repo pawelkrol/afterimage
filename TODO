@@ -1,8 +1,6 @@
 TODO
 ====
 
-* Update scripting docs for Scala 3
-
 * Build stand-alone JAR:
   - include dependencies to:
     > scala library jar

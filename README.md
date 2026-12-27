@@ -11,7 +11,7 @@ Version 1.0.2-SNAPSHOT (2026-12-26)
 PREREQUISITES
 -------------
 
-Besides `scala-library-3` and `scalatest_3-3.2.19`, some of the [Afterimage] functionalities rely upon the following Java image processing toolkit: `imagej-1.54p`.
+Besides `scala-library-3` and `scalatest_3-3.2.20`, some of the [Afterimage] functionalities rely upon the following Java image processing toolkit: `imagej-1.54p`.
 
 Dependency management is normally handled automatically by your build tool.
 
@@ -185,7 +185,7 @@ nextImage((_, _, _, _, _) => {}).show()
 SCRIPTING
 ---------
 
-Using [Afterimage] as a standalone library is possible, given that all required dependencies are provided on a classpath. In the following example three PNG pictures named `image-0.png`, `image-1.png` and `image-2.png` are converted into three FacePainter images named `0.fcp`, `1.fcp` and `2.fcp` using a simple Scala script:
+Using [Afterimage] as a standalone library is possible, given that all required dependencies are provided on a classpath. In the following example three PNG pictures named `image-0.png`, `image-1.png` and `image-2.png` are converted into three _FacePainter_ images named `image-0.fcp`, `image-1.fcp` and `image-2.fcp` respectively using a simple Scala script:
 
 ```
 import com.github.pawelkrol.Afterimage.Colour.Palette
@@ -194,23 +194,24 @@ import com.github.pawelkrol.Afterimage.File.Import
 import com.github.pawelkrol.Afterimage.Format.FacePainter
 import com.github.pawelkrol.Afterimage.Mode
 
-val palette = Palette("default")
+val palette = Palette(name = "default")
 
-List("0", "1", "2").foreach { num => {
-  val importMode = Import.MultiColour(backgroundColour = 0x01, palette)
-  val picture = File.convert("image-" + num + ".png", importMode)
-  FacePainter(picture.asInstanceOf[Mode.MultiColour]).save(num + ".fcp")
+List("0", "1", "2").foreach { idx => {
+  val importMode = Import.MultiColour(backgroundColour = 0x01, palette = palette)
+  val picture = File.convert(name = s"image-${idx}.png", mode = importMode)
+  FacePainter(image = picture.asInstanceOf[Mode.MultiColour]).save(name = s"image-${idx}.fcp")
 } }
 ```
 
-Assuming an above script has been saved into a `convert.scala` file, it can be executed using the following command(s):
+Assuming an above script has been saved into a `convert.scala` file, it can be executed using the following `scala-cli` command:
 
 ```
-$ export AFTERIMAGE=/home/pkrol/.ivy2/local/com.github.pawelkrol/afterimage/1.0.2-SNAPSHOT/jars/afterimage.jar
-$ export APACHE_COMMONS=/home/pkrol/.cache/coursier/v1/https/repo1.maven.org/maven2/org/apache/commons/commons-lang3/3.20.0/commons-lang3-3.20.0.jar
-$ export IMAGEJ=/home/pkrol/.cache/coursier/v1/https/repo1.maven.org/maven2/net/imagej/ij/1.54p/ij-1.54p.jar
-$ export JSON_4S=/home/pkrol/.cache/coursier/v1/https/repo1.maven.org/maven2/org/json4s/json4s-ast_3/4.0.7/json4s-ast_3-4.0.7.jar:/home/pkrol/.cache/coursier/v1/https/repo1.maven.org/maven2/org/json4s/json4s-core_3/4.0.7/json4s-core_3-4.0.7.jar:/home/pkrol/.cache/coursier/v1/https/repo1.maven.org/maven2/org/json4s/json4s-native_3/4.0.7/json4s-native_3-4.0.7.jar:/home/pkrol/.cache/coursier/v1/https/repo1.maven.org/maven2/org/json4s/json4s-native-core_3/4.0.7/json4s-native-core_3-4.0.7.jar
-$ scala -classpath $AFTERIMAGE:$APACHE_COMMONS:$IMAGEJ:$JSON_4S convert.scala
+$ export AFTERIMAGE=${HOME}/.ivy2/local/com.github.pawelkrol/afterimage/1.0.2-SNAPSHOT/jars/afterimage.jar
+$ export APACHE_COMMONS=${HOME}/.cache/coursier/v1/https/repo1.maven.org/maven2/org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0.jar
+$ export IMAGEJ=${HOME}/.cache/coursier/v1/https/repo1.maven.org/maven2/net/imagej/ij/1.54p/ij-1.54p.jar
+$ export JSON_4S=${HOME}/.cache/coursier/v1/https/repo1.maven.org/maven2/org/json4s/json4s-ast_3/4.0.7/json4s-ast_3-4.0.7.jar:${HOME}/.cache/coursier/v1/https/repo1.maven.org/maven2/org/json4s/json4s-core_3/4.0.7/json4s-core_3-4.0.7.jar:${HOME}/.cache/coursier/v1/https/repo1.maven.org/maven2/org/json4s/json4s-native_3/4.0.7/json4s-native_3-4.0.7.jar:${HOME}/.cache/coursier/v1/https/repo1.maven.org/maven2/org/json4s/json4s-native-core_3/4.0.7/json4s-native-core_3-4.0.7.jar
+$ export SCALA_CLASSPATH=${AFTERIMAGE}:${APACHE_COMMONS}:${IMAGEJ}:${JSON_4S}
+$ scala-cli run -classpath ${SCALA_CLASSPATH} convert.scala
 ```
 
 CUSTOMISATION
